@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta property="og:url" content="https://ruveydayilmaz.github.io/favorite-films-grid-builder" />
+  <meta property="og:site_name" content="Recomo" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Recomo" />
+  <meta property="og:description"
+    content="Select your favorite movies, create a card and share it with your friends!" />
+  <meta property="og:image" content="https://ruveydayilmaz.github.io/favorite-films-grid-builder/cinephile-grid.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Recomo" />
+  <meta name="twitter:description"
+    content="Select your favorite movies, create a card and share it with your friends!" />
+  <meta name="twitter:image" content="https://ruveydayilmaz.github.io/favorite-films-grid-builder/cinephile-grid.png" />
+
+
+  <title>Recomo - Favorite Films Grid Builder</title>
+  <meta name="description"
+    content="Select your favorite movies, create a card and share it with your friends.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
+    rel="stylesheet">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-center">
+        <h1 class="header-title">Recomo</h1>
+        <p class="header-sub">FAVORITE FILMS GRID BUILDER</p>
+      </div>
+    </div>
+    <div class="header-rule"></div>
+  </header>
+
+  <main class="main-content">
+
+    <section class="section search-section">
+      <div class="section-label">
+        <span class="section-num">1</span>
+        <span>SEARCH FILMS</span>
+      </div>
+      <div class="search-bar-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="search-input" class="search-input"
+          placeholder="Search by title, e.g. Mulholland Drive, Parasite..." autocomplete="off" spellcheck="false">
+        <div id="search-spinner" class="search-spinner hidden" aria-hidden="true"></div>
+      </div>
+      <div id="search-error" class="search-error hidden" role="alert"></div>
+      <div id="search-results" class="search-results" role="list"></div>
+    </section>
+
+    <section class="section tray-section">
+      <div class="section-header">
+        <div class="section-label">
+          <span class="section-num">2</span>
+          <span>YOUR SELECTION</span>
+        </div>
+        <div class="tray-actions">
+          <span id="tray-count" class="tray-count">0 films selected</span>
+          <button id="clear-btn" class="btn btn--ghost btn--sm">Clear All</button>
+        </div>
+      </div>
+      <div id="selection-tray" class="selection-tray">
+        <div class="tray-empty" id="tray-empty">
+          <div class="tray-empty-icon">⬚</div>
+          <p>Select films from search results to begin your collection.</p>
+          <p class="tray-empty-sub">Drag to reorder once selected.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section builder-section">
+      <div class="section-header">
+        <div class="section-label">
+          <span class="section-num">3</span>
+          <span>BUILD GRID</span>
+        </div>
+        <div class="builder-controls">
+          <div class="size-buttons" role="group" aria-label="Grid layout">
+            <button class="size-btn active" data-size="4">4 FILMS</button>
+            <button class="size-btn" data-size="8">8 FILMS</button>
+            <button class="size-btn" data-size="12">12 FILMS</button>
+          </div>
+          <label class="title-toggle-label">
+            <input type="checkbox" id="show-titles" class="title-checkbox">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-text">Show Titles</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="grid-container-wrap" class="grid-container-wrap">
+        <div id="poster-grid" class="poster-grid" data-size="4">
+        </div>
+      </div>
+
+      <div class="download-wrap">
+        <button id="download-btn" class="btn btn--green btn--lg">
+          <span>↓</span>
+          <span>Download as PNG</span>
+        </button>
+        <span class="download-hint">Exports the poster grid as a high-quality image</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-rule"></div>
+    <p>RECOMO &nbsp;·&nbsp; Powered by <a href="https://www.themoviedb.org" target="_blank"
+        rel="noopener noreferrer">TMDB</a></p>
+  </footer>
+
+  <div id="poster-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <p class="modal-eyebrow">SELECT POSTER VERSION</p>
+          <h2 id="modal-heading" class="modal-title"></h2>
+        </div>
+        <button id="modal-close" class="modal-close" aria-label="Close poster selection">✕</button>
+      </div>
+      <div id="poster-options" class="poster-options">
+        <div class="modal-loading">
+          <div class="modal-spinner"></div>
+          <span>Loading posters...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./script.js"></script>
+</body>
+
+</html>
