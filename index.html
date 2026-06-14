@@ -21,8 +21,7 @@
 
 
   <title>Recomo - Favorite Films Grid Builder</title>
-  <meta name="description"
-    content="Select your favorite movies, create a card and share it with your friends.">
+  <meta name="description" content="Select your favorite movies, create a card and share it with your friends.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,9 +51,20 @@
 
   <main class="main-content">
 
-    <section class="section search-section">
+    <section class="section">
       <div class="section-label">
         <span class="section-num">1</span>
+        <span>SELECT TYPE</span>
+      </div>
+      <div class="collection-type-buttons" role="group" aria-label="Collection type">
+        <button class="type-btn active" data-type="favorite">⭐ Favorites</button>
+        <button class="type-btn" data-type="recent">🕐 Recent Activity</button>
+      </div>
+    </section>
+
+    <section class="section search-section">
+      <div class="section-label">
+        <span class="section-num">2</span>
         <span>SEARCH FILMS</span>
       </div>
       <div class="search-bar-wrap">
@@ -70,7 +80,7 @@
     <section class="section tray-section">
       <div class="section-header">
         <div class="section-label">
-          <span class="section-num">2</span>
+          <span class="section-num">3</span>
           <span>YOUR SELECTION</span>
         </div>
         <div class="tray-actions">
@@ -90,7 +100,7 @@
     <section class="section builder-section">
       <div class="section-header">
         <div class="section-label">
-          <span class="section-num">3</span>
+          <span class="section-num">4</span>
           <span>BUILD GRID</span>
         </div>
         <div class="builder-controls">
@@ -134,7 +144,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <div>
-          <p class="modal-eyebrow">SELECT POSTER VERSION</p>
+          <p class="modal-eyebrow" id="modal-eyebrow">SELECT POSTER VERSION</p>
           <h2 id="modal-heading" class="modal-title"></h2>
         </div>
         <button id="modal-close" class="modal-close" aria-label="Close poster selection">✕</button>
@@ -143,6 +153,39 @@
         <div class="modal-loading">
           <div class="modal-spinner"></div>
           <span>Loading posters...</span>
+        </div>
+      </div>
+      <div id="modal-footer" class="modal-footer hidden">
+        <div class="modal-footer-inner">
+          <div class="modal-selected-preview">
+            <img id="modal-selected-img" class="modal-selected-img" src="" alt="">
+            <span id="modal-selected-label" class="modal-selected-label">Poster selected</span>
+          </div>
+          <div id="modal-metadata" class="modal-metadata hidden">
+            <div class="metadata-group">
+              <span class="metadata-label">RATING</span>
+              <div class="star-rating" id="star-rating" role="group" aria-label="Star rating">
+                <button class="star-btn" data-value="0.5" aria-label="Half star">½</button>
+                <button class="star-btn" data-value="1" aria-label="1 star">★</button>
+                <button class="star-btn" data-value="1.5" aria-label="1.5 stars">★½</button>
+                <button class="star-btn" data-value="2" aria-label="2 stars">★★</button>
+                <button class="star-btn" data-value="2.5" aria-label="2.5 stars">★★½</button>
+                <button class="star-btn" data-value="3" aria-label="3 stars">★★★</button>
+                <button class="star-btn" data-value="3.5" aria-label="3.5 stars">★★★½</button>
+                <button class="star-btn" data-value="4" aria-label="4 stars">★★★★</button>
+                <button class="star-btn" data-value="4.5" aria-label="4.5 stars">★★★★½</button>
+                <button class="star-btn" data-value="5" aria-label="5 stars">★★★★★</button>
+              </div>
+            </div>
+            <label class="metadata-rewatch-label">
+              <input type="checkbox" id="rewatch-checkbox" class="rewatch-checkbox">
+              <span class="rewatch-icon">↺</span>
+              <span class="metadata-label">REWATCH</span>
+            </label>
+          </div>
+          <button id="modal-confirm-btn" class="btn btn--green btn--sm modal-confirm-btn" disabled>
+            Add to Collection
+          </button>
         </div>
       </div>
     </div>
